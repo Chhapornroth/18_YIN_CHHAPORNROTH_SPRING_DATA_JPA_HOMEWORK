@@ -28,6 +28,8 @@ public class OrderItem {
     private Integer quantity;
 
     @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
     @Embeddable
     public static class OrderItemId implements Serializable {
         private Long orderId;

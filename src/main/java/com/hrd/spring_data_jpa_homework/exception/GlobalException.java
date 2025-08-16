@@ -54,6 +54,11 @@ public class GlobalException extends BaseController {
         return problemDetailResponseEntity(e.getMessage(), HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(UsernameAlreadyExistsException.class)
+    public ResponseEntity<?> handleUsernameAlreadyExistsException(UsernameAlreadyExistsException e) {
+        return problemDetailResponseEntity(e.getMessage(), HttpStatus.CONFLICT);
+    }
+
     private static final Logger logger = LoggerFactory.getLogger(GlobalException.class);
 
     // Handle all unhandled exceptions
